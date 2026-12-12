@@ -1,4 +1,5 @@
 import { ArrowDown } from "lucide-react";
+import Image from "next/image";
 import type { ProjectSlug } from "@/data/projects";
 
 function Flow({ steps, label }: { steps: string[]; label: string }) {
@@ -26,10 +27,28 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 export function ArchitectureDiagram({ slug }: { slug: ProjectSlug }) {
   if (slug === "autostix") {
     return (
-      <Panel title="AutoSTIX pipeline">
-        <Flow
-          label="AutoSTIX pipeline stages"
-          steps={["Threat Intelligence Reports", "Preprocessing", "Rule-based IOC Extraction", "SecureBERT NER", "Relation Extraction", "LLM Hallucination Checking", "STIX 2.1 Bundle Generation", "Schema Validation"]}
+      <Panel title="AutoSTIX architecture">
+        <Image
+          src="/diagrams/AutoSTIX_Architecture.png"
+          alt="AutoSTIX architecture from CTI report ingestion through extraction, validation, fusion, and STIX 2.1 bundle generation."
+          width={972}
+          height={441}
+          sizes="(max-width: 768px) 100vw, 60vw"
+          className="h-auto w-full rounded-xl"
+        />
+      </Panel>
+    );
+  }
+  if (slug === "agentic-data-analytics") {
+    return (
+      <Panel title="Agentic analytics platform architecture">
+        <Image
+          src="/diagrams/Agentic_Analytics_Platform_Architecture.png"
+          alt="Agentic analytics architecture showing data sources, a LangGraph agent, analysis tools, execution environment, and outputs."
+          width={1536}
+          height={1024}
+          sizes="(max-width: 768px) 100vw, 60vw"
+          className="h-auto w-full rounded-xl"
         />
       </Panel>
     );

@@ -1,9 +1,28 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { SocialLinks } from "@/components/layout/social-links";
 import { ButtonLink } from "@/components/ui/button";
 import { CvButton } from "@/components/ui/cv-button";
 import { Tags } from "@/components/ui/section";
 import { profile } from "@/data/profile";
+
+/** Put your photo here: public/images/profile.png (square works best). */
+const PHOTO = "/images/Me.png";
+
+function HeroPhoto() {
+  return (
+    <div className="absolute top-2 right-5 size-16 sm:top-4 sm:size-36">
+      {/* Partial blue ring around the photo */}
+      <svg aria-hidden viewBox="0 0 100 100" fill="none" className="absolute -inset-[7%] -rotate-45">
+        <circle cx="50" cy="50" r="48.5" stroke="#76A9FA" strokeWidth="1.5" strokeLinecap="round" pathLength="100" strokeDasharray="72 28" />
+      </svg>
+      {/* Blue disc: shows behind the photo if it has a transparent background */}
+      <div className="relative size-full overflow-hidden rounded-full border-2 border-accent bg-accent shadow-[0_0_48px_-8px_rgb(118_169_250/0.55)]">
+        <Image src={PHOTO} alt={`Portrait of ${profile.name}`} fill sizes="(min-width: 640px) 144px, 64px" preload className="object-cover object-top" />
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
@@ -13,6 +32,7 @@ export function Hero() {
         <ellipse cx="300" cy="300" rx="290" ry="110" stroke="#76A9FA" strokeOpacity="0.25" transform="rotate(-24 300 300)" />
       </svg>
       <div className="wrap enter relative pt-20 pb-16 sm:pt-32 sm:pb-24">
+        <HeroPhoto />
         <p className="eyebrow">{profile.name.toUpperCase()}</p>
         <h1 className="mt-7 text-[2.6rem] leading-[1.05] font-medium tracking-[-0.035em] text-balance sm:text-7xl lg:text-[5.25rem]">
           <span className="block">{profile.headline[0]}</span>{" "}

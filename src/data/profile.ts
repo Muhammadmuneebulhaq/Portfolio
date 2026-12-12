@@ -26,6 +26,7 @@ export const profile = {
     "Machine Learning and Deep Learning",
     "Generative AI",
     "Natural Language Processing",
+    "Applied ML/AI in cross-domain problems",
     "AI for Cybersecurity",
     "Agentic AI Systems",
     "Research and Experimental Model Evaluation",
