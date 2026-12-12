@@ -7,14 +7,15 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
   "Contact",
-  "Contact Muhammad Muneeb Ul Haq by email, LinkedIn or GitHub.",
+  "Contact Muhammad Muneeb Ul Haq by email, LinkedIn, GitHub or X.",
   "/contact",
 );
 
 const channels = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-  { label: "LinkedIn", value: "linkedin.com/in/muhammad-muneeb-ul-haq", href: profile.linkedin },
   { label: "GitHub", value: "github.com/Muhammadmuneebulhaq", href: profile.github },
+  { label: "X", value: "x.com/MuneebTechie", href: profile.twitter },
+  { label: "LinkedIn", value: "linkedin.com/in/muhammad-muneeb-ul-haq", href: profile.linkedin },
 ];
 
 const cvAvailable = process.env.NEXT_PUBLIC_CV_AVAILABLE === "1";
@@ -29,10 +30,10 @@ export default function ContactPage() {
             <a
               href={c.href}
               {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-8 sm:grid-cols-[12rem_1fr_auto]"
+              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 rounded-xl py-8 transition-colors hover:bg-card sm:grid-cols-[12rem_1fr_auto]"
             >
-              <span className="eyebrow col-span-2 sm:col-span-1">{c.label}</span>
-              <span className="text-base break-all transition-colors group-hover:text-accent sm:text-2xl">{c.value}</span>
+              <span className="eyebrow col-span-2 text-accent sm:col-span-1">{c.label}</span>
+              <span className="text-base font-medium break-all transition-colors group-hover:text-accent sm:text-2xl">{c.value}</span>
               <ArrowUpRight aria-hidden className="size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent" />
             </a>
           </li>

@@ -16,7 +16,7 @@ Requires Node 20.9 or newer.
 
 | File | What it controls |
 | --- | --- |
-| `profile.ts` | Name, headline, intro, links, hero facts, About text, interests |
+| `profile.ts` | Name, headline, intro, links, hero facts, interests |
 | `personal.ts` | Your own words: "How I Approach Problems", project motivation, lessons, agent evaluation |
 | `whyHireMe.ts` | The "Why Hire Me?" slides and autoplay settings |
 | `projects.ts` | Project cards and case studies |
