@@ -2,9 +2,10 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const links = [
-  { label: "GitHub", href: profile.github },
-  { label: "LinkedIn", href: profile.linkedin },
   { label: "Email", href: `mailto:${profile.email}` },
+  { label: "GitHub", href: profile.github },
+  { label: "X", href: profile.twitter },
+  { label: "LinkedIn", href: profile.linkedin },
 ];
 
 export function SocialLinks() {
@@ -18,9 +19,9 @@ export function SocialLinks() {
             <a
               href={href}
               {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-              className="inline-flex items-center gap-1.5 py-1 text-muted transition-colors hover:text-accent"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
             >
-              {label} <Icon aria-hidden className="size-3.5" />
+              {label} <Icon aria-hidden className="size-4" />
             </a>
           </li>
         );

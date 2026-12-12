@@ -6,6 +6,7 @@ export const profile = {
   email: "muneebulhaq060@gmail.com",
   github: "https://github.com/Muhammadmuneebulhaq",
   linkedin: "https://linkedin.com/in/muhammad-muneeb-ul-haq",
+  twitter: "https://x.com/MuneebTechie",
   cvPath: "/Muneeb_Ul_Haq.pdf",
   positioning:
     "I build intelligent systems, experiment with machine learning architectures, and explore how AI can solve complex real-world problems.",
@@ -20,10 +21,6 @@ export const profile = {
     { label: "Currently", value: "Machine Learning Engineer @ Green Rock" },
     { label: "Education", value: "BS Computer Science, FAST-NUCES" },
     { label: "Focus", value: "Machine Learning / NLP / Generative AI" },
-  ],
-  about: [
-    "I am a Machine Learning Engineer at Green Rock, based in Rawalpindi, Pakistan.",
-    "I studied BS Computer Science at FAST – National University of Computer and Emerging Sciences, Islamabad (2022–2026), and was previously a Software Engineering Fellow at Headstarter.",
   ],
   interests: [
     "Machine Learning and Deep Learning",

@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { SocialLinks } from "@/components/layout/social-links";
 import { ButtonLink } from "@/components/ui/button";
 import { CvButton } from "@/components/ui/cv-button";
+import { Tags } from "@/components/ui/section";
 import { profile } from "@/data/profile";
 
 export function Hero() {
@@ -17,7 +18,13 @@ export function Hero() {
           <span className="block">{profile.headline[0]}</span>{" "}
           <span className="block text-muted">{profile.headline[1]}</span>
         </h1>
-        <p className="mt-8 max-w-2xl text-lg text-muted">{profile.intro}</p>
+        <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-12">
+          <p className="max-w-3xl text-xl leading-relaxed text-muted sm:text-2xl">{profile.intro}</p>
+          <div>
+            <p className="eyebrow mb-3">Interests</p>
+            <Tags items={profile.interests} />
+          </div>
+        </div>
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/projects">
             Explore My Work <ArrowRight aria-hidden className="size-4" />

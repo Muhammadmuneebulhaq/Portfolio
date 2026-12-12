@@ -37,11 +37,11 @@ export function ArchitectureDiagram({ slug }: { slug: ProjectSlug }) {
   if (slug === "autosecdev") {
     return (
       <div className="grid gap-4 md:grid-cols-2">
-        <Panel title="Approach A · Agentic">
-          <Flow label="Approach A stages" steps={["Source code", "Static analysis tools", "RAG-guided patch generation", "Patched code and report"]} />
+        <Panel title="Part A · Agentic">
+          <Flow label="Part A stages" steps={["Source code", "Static analysis tools", "RAG-guided patch generation", "Patched code and report"]} />
         </Panel>
-        <Panel title="Approach B · Fine-tuned">
-          <Flow label="Approach B stages" steps={["Source code", "CodeBERT + LoRA (classification)", "CodeT5 + LoRA (seq2seq repair)", "Repaired code"]} />
+        <Panel title="Part B · Fine-tuned">
+          <Flow label="Part B stages" steps={["Source code", "CodeBERT + LoRA (classification)", "CodeT5 + LoRA (seq2seq repair)", "Repaired code"]} />
         </Panel>
       </div>
     );

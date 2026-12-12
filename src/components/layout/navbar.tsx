@@ -34,10 +34,12 @@ export function Navbar() {
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`relative block px-3 py-2 text-sm transition-colors hover:text-ink ${isActive(l.href) ? "text-ink" : "text-muted"}`}
+                  className={l.href === "/contact"
+                    ? "block rounded-full bg-ink px-4 py-2 text-sm font-medium text-bg transition-colors hover:bg-accent"
+                    : `relative block px-3 py-2 text-sm transition-colors hover:text-ink ${isActive(l.href) ? "text-ink" : "text-muted"}`}
                 >
                   {l.label}
-                  {isActive(l.href) && (
+                  {l.href !== "/contact" && isActive(l.href) && (
                     <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-px h-px bg-accent" />
                   )}
                 </Link>
@@ -66,7 +68,9 @@ export function Navbar() {
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block py-3 text-lg ${isActive(l.href) ? "text-accent" : "text-ink"}`}
+                  className={l.href === "/contact"
+                    ? "my-2 inline-flex rounded-full bg-ink px-5 py-3 text-base font-medium text-bg transition-colors hover:bg-accent"
+                    : `block py-3 text-lg ${isActive(l.href) ? "text-accent" : "text-ink"}`}
                 >
                   {l.label}
                 </Link>
