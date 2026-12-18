@@ -4,6 +4,7 @@ import { SocialLinks } from "@/components/layout/social-links";
 import { ButtonLink } from "@/components/ui/button";
 import { CvButton } from "@/components/ui/cv-button";
 import { Tags } from "@/components/ui/section";
+import { HighlightedText } from "@/components/ui/highlighted-text";
 import { profile } from "@/data/profile";
 
 /** Put your photo here: public/images/profile.png (square works best). */
@@ -54,11 +55,22 @@ export function Hero() {
         <div className="mt-8">
           <SocialLinks />
         </div>
-        <dl className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
           {profile.facts.map((f) => (
-            <div key={f.label} className="bg-surface p-6">
-              <dt className="eyebrow">{f.label}</dt>
-              <dd className="mt-3 text-sm leading-relaxed">{f.value}</dd>
+            <div key={f.label} className="relative bg-surface p-6 sm:p-8">
+              <span aria-hidden className="absolute top-0 left-0 h-full w-1 bg-accent" />
+              <dt className="font-mono text-xs font-medium tracking-[0.16em] text-accent uppercase">{f.label}</dt>
+              <dd className="mt-4 text-xl leading-snug font-medium text-ink sm:text-2xl">
+                <HighlightedText
+                  text={f.value}
+                  highlights={[
+                    "Machine Learning Engineer",
+                    "Green Rock",
+                    "BS Computer Science",
+                    "FAST-NUCES",
+                  ]}
+                />
+              </dd>
             </div>
           ))}
         </dl>

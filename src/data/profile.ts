@@ -10,17 +10,17 @@ export const profile = {
   cvPath: "/Muneeb_Ul_Haq.pdf",
   positioning:
     "I build intelligent systems, experiment with machine learning architectures, and explore how AI can solve complex real-world problems.",
-  headline: ["Building intelligent systems.", "Exploring what AI can do."],
+  headline: ["Engineering intelligent systems beyond models."],
   intro:
-    "I'm an AI/ML Engineer interested in machine learning, generative models, NLP, and intelligent systems. I enjoy researching architectures, experimenting with ideas, and building practical AI solutions.",
+    "I'm an Applied AI/ML Engineer interested in machine learning, generative models, NLP, and intelligent systems. I research architectures, experiment with ideas, and build practical AI solutions.",
   seoTitle: "Muhammad Muneeb Ul Haq | AI/ML Engineer",
   seoDescription:
     "Personal portfolio of Muhammad Muneeb Ul Haq, an AI/ML Engineer exploring machine learning, generative models, NLP, cybersecurity, and intelligent systems.",
   facts: [
-    { label: "Location", value: "Rawalpindi, Pakistan" },
+    // { label: "Location", value: "Rawalpindi, Pakistan" },
     { label: "Currently", value: "Machine Learning Engineer @ Green Rock" },
     { label: "Education", value: "BS Computer Science, FAST-NUCES" },
-    { label: "Focus", value: "Machine Learning / NLP / Generative AI" },
+    // { label: "Focus", value: "Machine Learning / NLP / Generative AI" },
   ],
   interests: [
     "Machine Learning and Deep Learning",

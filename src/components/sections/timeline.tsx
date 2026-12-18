@@ -1,4 +1,28 @@
 import { roles } from "@/data/experience";
+import { HighlightedText } from "@/components/ui/highlighted-text";
+
+const experienceHighlights = [
+  "market regime detection",
+  "event-driven analysis",
+  "LightGBM",
+  "XGBoost",
+  "CNNs",
+  "LSTMs",
+  "TCNs",
+  "Hidden Markov Models",
+  "GANs",
+  "conditional GANs",
+  "diffusion",
+  "conditional diffusion",
+  "NLP",
+  "EDA",
+  "feature engineering",
+  "4+",
+  "React",
+  "Firebase",
+  "LLM APIs",
+  "cloud-based systems",
+];
 
 export function Timeline({ detailed = false }: { detailed?: boolean }) {
   return (
@@ -13,12 +37,14 @@ export function Timeline({ detailed = false }: { detailed?: boolean }) {
             <ul className="mt-5 max-w-3xl space-y-2 text-muted">
               {r.responsibilities.map((x) => (
                 <li key={x} className="relative pl-6 before:absolute before:top-[0.8em] before:left-0 before:h-px before:w-3 before:bg-muted">
-                  {x}
+                  <HighlightedText text={x} highlights={[...experienceHighlights, r.title, r.company]} />
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 max-w-2xl text-muted">{r.summary}</p>
+            <p className="mt-4 max-w-2xl text-muted">
+              <HighlightedText text={r.summary} highlights={[...experienceHighlights, r.title, r.company]} />
+            </p>
           )}
         </li>
       ))}

@@ -2,20 +2,24 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/button";
-import { Editable } from "@/components/ui/placeholder";
+import { HighlightedText } from "@/components/ui/highlighted-text";
 import { Tags } from "@/components/ui/section";
 import { projects, type Block, type Project } from "@/data/projects";
 import { ArchitectureDiagram } from "./diagrams";
 
-function Blocks({ blocks }: { blocks: Block[] }) {
+function Blocks({ blocks, highlights = [] }: { blocks: Block[]; highlights?: string[] }) {
   return (
     <div className="space-y-6">
       {blocks.map((b, i) => (
         <div key={i}>
-          {b.heading && <h3 className="mb-2 font-medium text-ink">{b.heading}</h3>}
+          {b.heading && (
+            <h3 className="mb-2 font-medium text-ink">
+              <HighlightedText text={b.heading} highlights={highlights} />
+            </h3>
+          )}
           {b.text && (
             <p>
-              <Editable text={b.text} />
+              <HighlightedText text={b.text} highlights={highlights} />
             </p>
           )}
           {b.list && <List items={b.list} />}
@@ -25,12 +29,12 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   );
 }
 
-function List({ items }: { items: string[] }) {
+function List({ items, highlights = [] }: { items: string[]; highlights?: string[] }) {
   return (
     <ul className="mt-3 space-y-2">
       {items.map((t) => (
         <li key={t} className="relative pl-6 before:absolute before:top-[0.85em] before:left-0 before:h-px before:w-3 before:bg-accent">
-          <Editable text={t} />
+          <HighlightedText text={t} highlights={highlights} />
         </li>
       ))}
     </ul>
@@ -38,27 +42,45 @@ function List({ items }: { items: string[] }) {
 }
 
 export function CaseStudy({ project: p }: { project: Project }) {
+  const projectHighlights = [
+    // ...p.technologies,
+    // p.name,
+    // p.category,
+    // "STIX 2.1",
+    // "RAG",
+    // "LoRA",
+    // "CodeBERT",
+    // "CodeT5",
+    // "LangGraph",
+    // "NLP",
+    // "LLM",
+    // "LLMs",
+    // "data leakage",
+    // "data quality",
+    // "evaluation",
+    "muneebsiddiqui",
+  ];
   const sections: [string, string, ReactNode][] = [
-    ["overview", "Project overview", p.overview.map((t) => <p key={t}>{t}</p>)],
-    ["problem", "Problem statement", <p key="p">{p.problem}</p>],
-    ["motivation", "Motivation", <p key="m"><Editable text={p.motivation} /></p>],
-    ["approach", "Proposed approach", <Blocks key="a" blocks={p.approach} />],
+    ["overview", "Project overview", p.overview.map((t) => <p key={t}><HighlightedText text={t} highlights={projectHighlights} /></p>)],
+    ["problem", "Problem statement", <p key="p"><HighlightedText text={p.problem} highlights={projectHighlights} /></p>],
+    ["motivation", "Motivation", <p key="m"><HighlightedText text={p.motivation} highlights={projectHighlights} /></p>],
+    ["approach", "Proposed approach", <Blocks key="a" blocks={p.approach} highlights={projectHighlights} />],
     [
       "architecture",
       "System architecture",
       <div key="s">
-        <p className="mb-6">{p.architectureNote}</p>
+        <p className="mb-6"><HighlightedText text={p.architectureNote} highlights={projectHighlights} /></p>
         <ArchitectureDiagram slug={p.slug} />
       </div>,
     ],
     ["technologies", "Technologies", <Tags key="t" items={p.technologies} />],
-    ["methodology", "Methodology", <Blocks key="me" blocks={p.methodology} />],
-    ["evaluation", "Experiments and evaluation", <Blocks key="e" blocks={p.experiments} />],
+    ["methodology", "Methodology", <Blocks key="me" blocks={p.methodology} highlights={projectHighlights} />],
+    ["evaluation", "Experiments and evaluation", <Blocks key="e" blocks={p.experiments} highlights={projectHighlights} />],
     [
       "results",
       "Results",
       <div key="r">
-        <p className="eyebrow mb-4">{p.resultsNote}</p>
+        <p className="eyebrow mb-4"><HighlightedText text={p.resultsNote} highlights={projectHighlights} /></p>
         {p.results.length > 0 && (
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
             {p.results.map((r) => (
@@ -71,8 +93,8 @@ export function CaseStudy({ project: p }: { project: Project }) {
         )}
       </div>,
     ],
-    ["challenges", "Challenges and limitations", <List key="c" items={p.challenges} />],
-    ["learned", "What I learned", <p key="l"><Editable text={p.learned} /></p>],
+    ["challenges", "Challenges and limitations", <List key="c" items={p.challenges} highlights={projectHighlights} />],
+    ["learned", "What I learned", <p key="l"><HighlightedText text={p.learned} highlights={projectHighlights} /></p>],
     [
       "repository",
       "GitHub repository",
@@ -112,7 +134,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
         </Link>
         <p className="eyebrow mt-10">{p.category}</p>
         <h1 className="mt-5 max-w-4xl text-3xl font-medium tracking-tight text-balance sm:text-5xl">{p.title}</h1>
-        <p className="mt-6 max-w-2xl text-lg text-muted">{p.summary}</p>
+        <p className="mt-6 max-w-2xl text-lg text-muted"><HighlightedText text={p.summary} highlights={projectHighlights} /></p>
       </header>
       <div className="wrap grid gap-12 py-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
         <nav aria-label="On this page" className="hidden lg:block">
