@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ButtonLink, buttonClass } from "@/components/ui/button";
 import { Tags } from "@/components/ui/section";
+import { HighlightedText } from "@/components/ui/highlighted-text";
 import type { Project } from "@/data/projects";
 import { ProjectVisual } from "./project-visual";
 
@@ -16,7 +17,9 @@ export function ProjectCard({ project, index, level = 3 }: { project: Project; i
           {String(index + 1).padStart(2, "0")} · {project.category}
         </p>
         <Heading className="mt-4 text-2xl font-medium tracking-tight sm:text-3xl">{project.name}</Heading>
-        <p className="mt-4 text-muted">{project.summary}</p>
+        <p className="mt-4 text-muted">
+          <HighlightedText text={project.summary} highlights={[]} />
+        </p>
         <div className="mt-6">
           <Tags items={project.technologies} />
         </div>

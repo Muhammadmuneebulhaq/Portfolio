@@ -5,9 +5,9 @@
  * (The "Why Hire Me?" slides live in ./whyHireMe.ts.)
  */
 export const personal = {
-  howIApproachProblems: [
-    "[PLACEHOLDER: Write about your approach to solving technical problems.]",
-  ],
+  // howIApproachProblems: [
+  //   "[PLACEHOLDER: Write about your approach to solving technical problems.]",
+  // ],
   projects: {
     autostix: {
       motivation:

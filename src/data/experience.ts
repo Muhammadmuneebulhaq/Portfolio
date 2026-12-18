@@ -18,7 +18,7 @@ export const roles: Role[] = [
       "Experimented with LightGBM, XGBoost, CNNs, LSTMs, TCNs, and Hidden Markov Models.",
       "Researched GANs, conditional GANs, diffusion, and conditional diffusion models.",
       "Evaluated generated data using statistical and time-series metrics.",
-      "Developed NLP pipelines for industry-related topic extraction from bank annual reports.",
+      "Developed NLP pipelines for industry-related topic modeling from bank annual reports.",
       "Conducted EDA, feature engineering, model experimentation, and evaluation.",
     ],
   },

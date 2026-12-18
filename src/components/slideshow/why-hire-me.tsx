@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Editable } from "@/components/ui/placeholder";
+import { HighlightedText } from "@/components/ui/highlighted-text";
 import { slides, slideshowConfig } from "@/data/whyHireMe";
 import { SlideVisual } from "./visuals";
 
@@ -62,6 +62,32 @@ export function WhyHireMeSlideshow() {
   const slide = slides[Math.min(index, count - 1)];
   const offset = reduce ? 0 : 48;
   const control = "grid size-11 place-items-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent";
+  const highlights = [
+    "LightGBM",
+    "XGBoost",
+    "CNNs",
+    "LSTMs",
+    "TCNs",
+    "Hidden Markov Models",
+    "research-driven",
+    "GANs",
+    "conditional GANs",
+    "diffusion",
+    "conditional diffusion",
+    "data-leakage",
+    "evaluation flaws",
+    "LangGraph",
+    "LLMs",
+    "market regime detection",
+    "RAG",
+    "RAG pipelines",
+    "agentic workflows",
+    "topic modeling",
+    "semantic search",
+    "Python",
+    "cybersecurity",
+    "agentic AI",
+  ];
 
   return (
     <div
@@ -109,16 +135,16 @@ export function WhyHireMeSlideshow() {
             <div>
               <p className="eyebrow">Slide {pad(index + 1)}</p>
               <h3 className="mt-5 text-2xl leading-snug font-medium tracking-tight sm:text-4xl">
-                <Editable text={slide.heading} />
+                <HighlightedText text={slide.heading} highlights={highlights} />
               </h3>
               <p className="mt-5 max-w-xl text-muted">
-                <Editable text={slide.description} />
+                <HighlightedText text={slide.description} highlights={highlights} />
               </p>
               {slide.supportingPoints.length > 0 && (
                 <ul className="mt-6 space-y-3 border-t border-line pt-6 text-sm text-muted">
                   {slide.supportingPoints.map((p, i) => (
                     <li key={i}>
-                      <Editable text={p} />
+                      <HighlightedText text={p} highlights={highlights} />
                     </li>
                   ))}
                 </ul>

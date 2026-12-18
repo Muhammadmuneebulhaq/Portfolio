@@ -11,7 +11,7 @@ export type Slide = {
 /** Autoplay stays off unless you set `autoplay: true`. */
 export const slideshowConfig = {
   autoplay: true,
-  autoplayIntervalMs: 7000,
+  autoplayIntervalMs: 5000,
 };
 
 /** Add, remove, reorder or edit slides here. Each `id` must be unique. */
